@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "0dff8693ea6e923cc11f",
   "position": {
     "x": 15,
@@ -10,27 +10,9 @@
     "tabOrder": 7000
   },
   "visual": {
-    "visualType": "pivot",
+    "visualType": "pivotTable",
     "query": {
       "queryState": {
-        "Rows": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "DimCanaux"
-                    }
-                  },
-                  "Property": "Canal"
-                }
-              },
-              "queryRef": "DimCanaux.Canal",
-              "nativeQueryRef": "Canal"
-            }
-          ]
-        },
         "Columns": {
           "projections": [
             {
@@ -45,7 +27,27 @@
                 }
               },
               "queryRef": "DimDate.Annee",
-              "nativeQueryRef": "Annee"
+              "nativeQueryRef": "Annee",
+              "active": true
+            }
+          ]
+        },
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimCanaux"
+                    }
+                  },
+                  "Property": "Canal"
+                }
+              },
+              "queryRef": "DimCanaux.Canal",
+              "nativeQueryRef": "Canal",
+              "active": true
             }
           ]
         },
@@ -83,7 +85,6 @@
         }
       }
     },
-    "drillFilterOtherVisuals": true,
     "visualContainerObjects": {
       "title": [
         {
@@ -222,7 +223,7 @@
         }
       ]
     },
-    "objects": {}
+    "drillFilterOtherVisuals": true
   },
   "filterConfig": {
     "filters": [

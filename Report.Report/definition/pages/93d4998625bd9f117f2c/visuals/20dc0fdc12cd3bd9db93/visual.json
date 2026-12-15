@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "20dc0fdc12cd3bd9db93",
   "position": {
     "x": 15,
@@ -10,27 +10,9 @@
     "tabOrder": 5000
   },
   "visual": {
-    "visualType": "pivot",
+    "visualType": "pivotTable",
     "query": {
       "queryState": {
-        "Rows": {
-          "projections": [
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "DimProduits"
-                    }
-                  },
-                  "Property": "Jeu"
-                }
-              },
-              "queryRef": "DimProduits.Jeu",
-              "nativeQueryRef": "Jeu"
-            }
-          ]
-        },
         "Columns": {
           "projections": [
             {
@@ -45,7 +27,27 @@
                 }
               },
               "queryRef": "DimDate.Trimestre",
-              "nativeQueryRef": "Trimestre"
+              "nativeQueryRef": "Trimestre",
+              "active": true
+            }
+          ]
+        },
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimProduits"
+                    }
+                  },
+                  "Property": "Jeu"
+                }
+              },
+              "queryRef": "DimProduits.Jeu",
+              "nativeQueryRef": "Jeu",
+              "active": true
             }
           ]
         },
@@ -69,7 +71,6 @@
         }
       }
     },
-    "drillFilterOtherVisuals": true,
     "visualContainerObjects": {
       "title": [
         {
@@ -208,7 +209,7 @@
         }
       ]
     },
-    "objects": {}
+    "drillFilterOtherVisuals": true
   },
   "filterConfig": {
     "filters": [

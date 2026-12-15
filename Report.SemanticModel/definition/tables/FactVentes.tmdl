@@ -1,83 +1,70 @@
 table FactVentes
 	lineageTag: 5f0a1b2c-0004-4a04-9a04-dddddddddd1
 
-	column Date
-		dataType: dateTime
-		lineageTag: 5f0a1b2c-0004-4a04-9a04-dddddddddd2
-		summarizeBy: none
-		formatString: Short Date
-		sourceColumn: Date
-
-	column DateKey
-		dataType: int64
-		isHidden
-		lineageTag: 5f0a1b2c-0004-4a04-9a04-dddddddddd3
-		summarizeBy: sum
-		formatString: 0
-		sourceColumn: DateKey
-
-	column JeuID
-		dataType: int64
-		isHidden
-		lineageTag: 5f0a1b2c-0004-4a04-9a04-dddddddddd4
-		summarizeBy: sum
-		formatString: 0
-		sourceColumn: JeuID
-
-	column CanalID
-		dataType: int64
-		isHidden
-		lineageTag: 5f0a1b2c-0004-4a04-9a04-dddddddddd5
-		summarizeBy: sum
-		formatString: 0
-		sourceColumn: CanalID
-
-	column Quantité
-		dataType: int64
-		lineageTag: 5f0a1b2c-0004-4a04-9a04-dddddddddd6
-		summarizeBy: sum
-		formatString: "#,##0"
-		sourceColumn: Quantité
-
 	measure 'CA Total' = SUMX(FactVentes, FactVentes[Quantité] * RELATED(DimProduits[PrixUnitaire]))
-		formatString: "#,##0 €"
-		displayFolder: "01 Indicateurs"
+		formatString: #,##0 €
+		displayFolder: 01 Indicateurs
 		lineageTag: 5f0a1b2c-0004-4a04-9a04-dddddddd10
 
 	measure 'Quantité Vendue' = SUM(FactVentes[Quantité])
-		formatString: "#,##0"
-		displayFolder: "01 Indicateurs"
+		formatString: #,##0
+		displayFolder: 01 Indicateurs
 		lineageTag: 5f0a1b2c-0004-4a04-9a04-dddddddd11
 
 	measure Marge = SUMX(FactVentes, FactVentes[Quantité] * (RELATED(DimProduits[PrixUnitaire]) - RELATED(DimProduits[CoutUnitaire])))
-		formatString: "#,##0 €"
-		displayFolder: "01 Indicateurs"
+		formatString: #,##0 €
+		displayFolder: 01 Indicateurs
 		lineageTag: 5f0a1b2c-0004-4a04-9a04-dddddddd12
 
 	measure 'Taux de Marge' = DIVIDE([Marge], [CA Total])
-		formatString: "0.0%"
-		displayFolder: "01 Indicateurs"
+		formatString: 0.0%
+		displayFolder: 01 Indicateurs
 		lineageTag: 5f0a1b2c-0004-4a04-9a04-dddddddd13
 
 	measure 'CA N-1' = CALCULATE([CA Total], SAMEPERIODLASTYEAR(DimDate[Date]))
-		formatString: "#,##0 €"
-		displayFolder: "02 Temps"
+		formatString: #,##0 €
+		displayFolder: 02 Temps
 		lineageTag: 5f0a1b2c-0004-4a04-9a04-dddddddd14
 
 	measure 'Croissance CA %' = DIVIDE([CA Total] - [CA N-1], [CA N-1])
-		formatString: "0.0%;-0.0%"
-		displayFolder: "02 Temps"
+		formatString: 0.0%;-0.0%
+		displayFolder: 02 Temps
 		lineageTag: 5f0a1b2c-0004-4a04-9a04-dddddddd15
 
 	measure 'CA YTD' = TOTALYTD([CA Total], DimDate[Date])
-		formatString: "#,##0 €"
-		displayFolder: "02 Temps"
+		formatString: #,##0 €
+		displayFolder: 02 Temps
 		lineageTag: 5f0a1b2c-0004-4a04-9a04-dddddddd16
 
 	measure 'Références Vendues' = DISTINCTCOUNT(FactVentes[JeuID])
-		formatString: "#,##0"
-		displayFolder: "01 Indicateurs"
+		formatString: #,##0
+		displayFolder: 01 Indicateurs
 		lineageTag: 5f0a1b2c-0004-4a04-9a04-dddddddd17
+
+	column Date
+		lineageTag: bdd8da23-13bd-449f-be73-3314c59b92e0
+		isNameInferred
+		sourceColumn: [Date]
+
+	column DateKey
+		lineageTag: ea33aa1d-2fb9-4efe-bd1c-25f2de487641
+		isNameInferred
+		sourceColumn: [DateKey]
+
+	column JeuID
+		lineageTag: 16c2959b-ffeb-43e9-ac9c-4b6ac286d591
+		isNameInferred
+		sourceColumn: [JeuID]
+
+	column CanalID
+		lineageTag: c74a2adf-81b5-4161-9d8e-ad87a92e48b0
+		isNameInferred
+		sourceColumn: [CanalID]
+
+	column Quantité
+		lineageTag: fd350077-33d4-4b35-8a08-4b1d38ebc9ef
+		isNameInferred
+		sourceColumn: [Quantité]
 
 	partition FactVentes = calculated
 		mode: import
@@ -99,3 +86,4 @@ table FactVentes
 					"CanalID", DimCanaux[CanalID],
 					"Quantité", [QuantiteCalc]
 				)
+

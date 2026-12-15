@@ -2,46 +2,34 @@ table DimProduits
 	lineageTag: 5f0a1b2c-0002-4a02-9a02-bbbbbbbbbb1
 
 	column JeuID
-		dataType: int64
-		isKey
-		isHidden
-		lineageTag: 5f0a1b2c-0002-4a02-9a02-bbbbbbbbbb2
-		summarizeBy: sum
-		formatString: 0
-		sourceColumn: JeuID
+		lineageTag: ee4aeb66-800f-436e-8a4e-8e25d902bff3
+		isNameInferred
+		sourceColumn: [JeuID]
 
 	column Jeu
-		dataType: string
-		lineageTag: 5f0a1b2c-0002-4a02-9a02-bbbbbbbbbb3
-		summarizeBy: none
-		sourceColumn: Jeu
+		lineageTag: 5d010a95-bff1-4026-b9da-89e7c72da406
+		isNameInferred
+		sourceColumn: [Jeu]
 
 	column Categorie
-		dataType: string
-		lineageTag: 5f0a1b2c-0002-4a02-9a02-bbbbbbbbbb4
-		summarizeBy: none
-		sourceColumn: Categorie
+		lineageTag: 167a6a8b-90b1-4a56-8430-e7ab31a0cfc9
+		isNameInferred
+		sourceColumn: [Categorie]
 
 	column AgeMin
-		dataType: int64
-		lineageTag: 5f0a1b2c-0002-4a02-9a02-bbbbbbbbbb5
-		summarizeBy: sum
-		formatString: 0
-		sourceColumn: AgeMin
+		lineageTag: 6e9c95a8-c669-4738-8dc6-3839a6358174
+		isNameInferred
+		sourceColumn: [AgeMin]
 
 	column PrixUnitaire
-		dataType: double
-		lineageTag: 5f0a1b2c-0002-4a02-9a02-bbbbbbbbbb6
-		summarizeBy: sum
-		formatString: "#,##0.00 €"
-		sourceColumn: PrixUnitaire
+		lineageTag: 47089d27-3d5f-4058-84b9-fc4597168628
+		isNameInferred
+		sourceColumn: [PrixUnitaire]
 
 	column CoutUnitaire
-		dataType: double
-		lineageTag: 5f0a1b2c-0002-4a02-9a02-bbbbbbbbbb7
-		summarizeBy: sum
-		formatString: "#,##0.00 €"
-		sourceColumn: CoutUnitaire
+		lineageTag: 49cfcf97-ffb7-4274-81c8-99cf24614429
+		isNameInferred
+		sourceColumn: [CoutUnitaire]
 
 	partition DimProduits = calculated
 		mode: import
@@ -68,3 +56,4 @@ table DimProduits
 						{12, "Cyclades", "Expert", 14, 54.90, 24.00}
 					}
 				)
+

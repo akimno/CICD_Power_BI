@@ -2,31 +2,24 @@ table DimCanaux
 	lineageTag: 5f0a1b2c-0003-4a03-9a03-ccccccccccc1
 
 	column CanalID
-		dataType: int64
-		isKey
-		isHidden
-		lineageTag: 5f0a1b2c-0003-4a03-9a03-ccccccccccc2
-		summarizeBy: sum
-		formatString: 0
-		sourceColumn: CanalID
+		lineageTag: 7f448527-481d-42bc-9d8d-679450bd2337
+		isNameInferred
+		sourceColumn: [CanalID]
 
 	column Canal
-		dataType: string
-		lineageTag: 5f0a1b2c-0003-4a03-9a03-ccccccccccc3
-		summarizeBy: none
-		sourceColumn: Canal
+		lineageTag: d35918e0-5f27-445d-b976-56980ea82d58
+		isNameInferred
+		sourceColumn: [Canal]
 
 	column Type
-		dataType: string
-		lineageTag: 5f0a1b2c-0003-4a03-9a03-ccccccccccc4
-		summarizeBy: none
-		sourceColumn: Type
+		lineageTag: 0f1e8811-d4d1-45d4-9e0d-116a32addb4e
+		isNameInferred
+		sourceColumn: [Type]
 
 	column Region
-		dataType: string
-		lineageTag: 5f0a1b2c-0003-4a03-9a03-ccccccccccc5
-		summarizeBy: none
-		sourceColumn: Region
+		lineageTag: b2f412d2-6deb-4903-965b-9ab8504b4526
+		isNameInferred
+		sourceColumn: [Region]
 
 	partition DimCanaux = calculated
 		mode: import
@@ -45,3 +38,4 @@ table DimCanaux
 						{6, "Export Benelux", "Export", "International"}
 					}
 				)
+

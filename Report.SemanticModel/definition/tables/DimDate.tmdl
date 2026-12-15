@@ -1,70 +1,51 @@
 table DimDate
 	lineageTag: 5f0a1b2c-0001-4a01-9a01-aaaaaaaaaaa1
-
 	dataCategory: Time
 
 	column Date
-		dataType: dateTime
-		isKey
-		lineageTag: 5f0a1b2c-0001-4a01-9a01-aaaaaaaaaaa2
-		summarizeBy: none
-		formatString: Short Date
-		sourceColumn: Date
+		lineageTag: 35e9e09e-4609-44a3-b98b-f27dd0b7c098
+		isNameInferred
+		sourceColumn: [Date]
 
 	column Annee
-		dataType: int64
-		lineageTag: 5f0a1b2c-0001-4a01-9a01-aaaaaaaaaaa3
-		summarizeBy: sum
-		formatString: 0
-		sourceColumn: Annee
+		lineageTag: 3d7ffde7-86e6-41f6-8af0-b98bcd54984a
+		isNameInferred
+		sourceColumn: [Annee]
 
 	column Trimestre
-		dataType: string
-		lineageTag: 5f0a1b2c-0001-4a01-9a01-aaaaaaaaaaa4
-		summarizeBy: none
-		sourceColumn: Trimestre
+		lineageTag: a30dc2ae-faca-4e41-9296-abc868918d78
+		isNameInferred
+		sourceColumn: [Trimestre]
 
 	column MoisNumero
-		dataType: int64
-		lineageTag: 5f0a1b2c-0001-4a01-9a01-aaaaaaaaaaa5
-		summarizeBy: sum
-		formatString: 0
-		sourceColumn: MoisNumero
+		lineageTag: 0936879f-0219-4f14-97c9-22d5eb0740a4
+		isNameInferred
+		sourceColumn: [MoisNumero]
 
 	column Mois
-		dataType: string
-		lineageTag: 5f0a1b2c-0001-4a01-9a01-aaaaaaaaaaa6
-		summarizeBy: none
-		sortByColumn: MoisNumero
-		sourceColumn: Mois
+		lineageTag: 4fcd2502-b738-4de3-8ac1-57944b163a82
+		isNameInferred
+		sourceColumn: [Mois]
 
 	column AnneeMois
-		dataType: string
-		lineageTag: 5f0a1b2c-0001-4a01-9a01-aaaaaaaaaaa7
-		summarizeBy: none
-		sourceColumn: AnneeMois
+		lineageTag: c6152911-8f64-4c92-ae3c-1b08d5dab83a
+		isNameInferred
+		sourceColumn: [AnneeMois]
 
 	column JourSemaine
-		dataType: string
-		lineageTag: 5f0a1b2c-0001-4a01-9a01-aaaaaaaaaaa8
-		summarizeBy: none
-		sortByColumn: JourSemaineNum
-		sourceColumn: JourSemaine
+		lineageTag: 92dcb45d-ee6b-4844-822e-e58169faeb42
+		isNameInferred
+		sourceColumn: [JourSemaine]
 
 	column JourSemaineNum
-		dataType: int64
-		lineageTag: 5f0a1b2c-0001-4a01-9a01-aaaaaaaaaaa9
-		summarizeBy: sum
-		formatString: 0
-		sourceColumn: JourSemaineNum
+		lineageTag: 3a1aace0-0688-46f3-a221-54a52883a08e
+		isNameInferred
+		sourceColumn: [JourSemaineNum]
 
 	column DateKey
-		dataType: int64
-		isHidden
-		lineageTag: 5f0a1b2c-0001-4a01-9a01-aaaaaaaaaaaa
-		summarizeBy: sum
-		formatString: 0
-		sourceColumn: DateKey
+		lineageTag: 0b084089-0c04-482c-80f2-7c18d62e8137
+		isNameInferred
+		sourceColumn: [DateKey]
 
 	partition DimDate = calculated
 		mode: import
@@ -80,3 +61,4 @@ table DimDate
 					"JourSemaineNum", WEEKDAY([Date], 2),
 					"DateKey", YEAR([Date]) * 10000 + MONTH([Date]) * 100 + DAY([Date])
 				)
+
