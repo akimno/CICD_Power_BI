@@ -1,0 +1,17 @@
+relationship DimDate_FactVentes_Date
+	fromColumn: FactVentes.Date
+	toColumn: DimDate.Date
+	fromCardinality: many
+	toCardinality: one
+
+relationship DimProduits_FactVentes_JeuID
+	fromColumn: FactVentes.JeuID
+	toColumn: DimProduits.JeuID
+	fromCardinality: many
+	toCardinality: one
+
+relationship DimCanaux_FactVentes_CanalID
+	fromColumn: FactVentes.CanalID
+	toColumn: DimCanaux.CanalID
+	fromCardinality: many
+	toCardinality: one

@@ -1,0 +1,96 @@
+table FactVentes
+	lineageTag: 5f0a1b2c-0004-4a04-9a04-dddddddddd1
+
+	column Date
+		dataType: dateTime
+		lineageTag: 5f0a1b2c-0004-4a04-9a04-dddddddddd2
+		summarizeBy: none
+		formatString: Short Date
+
+	column DateKey
+		dataType: int64
+		isHidden
+		lineageTag: 5f0a1b2c-0004-4a04-9a04-dddddddddd3
+		summarizeBy: sum
+		formatString: 0
+
+	column JeuID
+		dataType: int64
+		isHidden
+		lineageTag: 5f0a1b2c-0004-4a04-9a04-dddddddddd4
+		summarizeBy: sum
+		formatString: 0
+
+	column CanalID
+		dataType: int64
+		isHidden
+		lineageTag: 5f0a1b2c-0004-4a04-9a04-dddddddddd5
+		summarizeBy: sum
+		formatString: 0
+
+	column Quantité
+		dataType: int64
+		lineageTag: 5f0a1b2c-0004-4a04-9a04-dddddddddd6
+		summarizeBy: sum
+		formatString: "#,##0"
+
+	measure 'CA Total' = SUMX(FactVentes, FactVentes[Quantité] * RELATED(DimProduits[PrixUnitaire]))
+		formatString: "#,##0 €"
+		displayFolder: "01 Indicateurs"
+		lineageTag: 5f0a1b2c-0004-4a04-9a04-dddddddd10
+
+	measure 'Quantité Vendue' = SUM(FactVentes[Quantité])
+		formatString: "#,##0"
+		displayFolder: "01 Indicateurs"
+		lineageTag: 5f0a1b2c-0004-4a04-9a04-dddddddd11
+
+	measure Marge = SUMX(FactVentes, FactVentes[Quantité] * (RELATED(DimProduits[PrixUnitaire]) - RELATED(DimProduits[CoutUnitaire])))
+		formatString: "#,##0 €"
+		displayFolder: "01 Indicateurs"
+		lineageTag: 5f0a1b2c-0004-4a04-9a04-dddddddd12
+
+	measure 'Taux de Marge' = DIVIDE([Marge], [CA Total])
+		formatString: "0.0%"
+		displayFolder: "01 Indicateurs"
+		lineageTag: 5f0a1b2c-0004-4a04-9a04-dddddddd13
+
+	measure 'CA N-1' = CALCULATE([CA Total], SAMEPERIODLASTYEAR(DimDate[Date]))
+		formatString: "#,##0 €"
+		displayFolder: "02 Temps"
+		lineageTag: 5f0a1b2c-0004-4a04-9a04-dddddddd14
+
+	measure 'Croissance CA %' = DIVIDE([CA Total] - [CA N-1], [CA N-1])
+		formatString: "0.0%;-0.0%"
+		displayFolder: "02 Temps"
+		lineageTag: 5f0a1b2c-0004-4a04-9a04-dddddddd15
+
+	measure 'CA YTD' = TOTALYTD([CA Total], DimDate[Date])
+		formatString: "#,##0 €"
+		displayFolder: "02 Temps"
+		lineageTag: 5f0a1b2c-0004-4a04-9a04-dddddddd16
+
+	measure 'Références Vendues' = DISTINCTCOUNT(FactVentes[JeuID])
+		formatString: "#,##0"
+		displayFolder: "01 Indicateurs"
+		lineageTag: 5f0a1b2c-0004-4a04-9a04-dddddddd17
+
+	partition FactVentes = calculated
+		mode: import
+		source =
+				SELECTCOLUMNS(
+					ADDCOLUMNS(
+						FILTER(
+							CROSSJOIN(DimDate, DimProduits, DimCanaux),
+							MOD(DimDate[DateKey] + DimProduits[JeuID] * 7 + DimCanaux[CanalID] * 13, 11) < 7
+						),
+						"QuantiteCalc",
+							1
+							+ MOD(DimDate[DateKey] + DimProduits[JeuID] * 31 + DimCanaux[CanalID] * 17, 12)
+							+ IF(MONTH(DimDate[Date]) >= 10, 6, IF(MONTH(DimDate[Date]) = 1 || MONTH(DimDate[Date]) = 7, 2, 0))
+					),
+					"Date", DimDate[Date],
+					"DateKey", DimDate[DateKey],
+					"JeuID", DimProduits[JeuID],
+					"CanalID", DimCanaux[CanalID],
+					"Quantité", [QuantiteCalc]
+				)

@@ -1,0 +1,73 @@
+table DimDate
+	lineageTag: 5f0a1b2c-0001-4a01-9a01-aaaaaaaaaaa1
+
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		lineageTag: 5f0a1b2c-0001-4a01-9a01-aaaaaaaaaaa2
+		summarizeBy: none
+		formatString: Short Date
+
+	column Annee
+		dataType: int64
+		lineageTag: 5f0a1b2c-0001-4a01-9a01-aaaaaaaaaaa3
+		summarizeBy: sum
+		formatString: 0
+
+	column Trimestre
+		dataType: string
+		lineageTag: 5f0a1b2c-0001-4a01-9a01-aaaaaaaaaaa4
+		summarizeBy: none
+
+	column MoisNumero
+		dataType: int64
+		lineageTag: 5f0a1b2c-0001-4a01-9a01-aaaaaaaaaaa5
+		summarizeBy: sum
+		formatString: 0
+
+	column Mois
+		dataType: string
+		lineageTag: 5f0a1b2c-0001-4a01-9a01-aaaaaaaaaaa6
+		summarizeBy: none
+		sortByColumn: MoisNumero
+
+	column AnneeMois
+		dataType: string
+		lineageTag: 5f0a1b2c-0001-4a01-9a01-aaaaaaaaaaa7
+		summarizeBy: none
+
+	column JourSemaine
+		dataType: string
+		lineageTag: 5f0a1b2c-0001-4a01-9a01-aaaaaaaaaaa8
+		summarizeBy: none
+		sortByColumn: JourSemaineNum
+
+	column JourSemaineNum
+		dataType: int64
+		lineageTag: 5f0a1b2c-0001-4a01-9a01-aaaaaaaaaaa9
+		summarizeBy: sum
+		formatString: 0
+
+	column DateKey
+		dataType: int64
+		isHidden
+		lineageTag: 5f0a1b2c-0001-4a01-9a01-aaaaaaaaaaaa
+		summarizeBy: sum
+		formatString: 0
+
+	partition DimDate = calculated
+		mode: import
+		source =
+				ADDCOLUMNS(
+					CALENDAR(DATE(2025, 1, 1), DATE(2026, 11, 30)),
+					"Annee", YEAR([Date]),
+					"Trimestre", "T" & FORMAT([Date], "Q"),
+					"MoisNumero", MONTH([Date]),
+					"Mois", FORMAT([Date], "MMM", "fr-FR"),
+					"AnneeMois", FORMAT([Date], "YYYY-MM"),
+					"JourSemaine", FORMAT([Date], "ddd", "fr-FR"),
+					"JourSemaineNum", WEEKDAY([Date], 2),
+					"DateKey", YEAR([Date]) * 10000 + MONTH([Date]) * 100 + DAY([Date])
+				)

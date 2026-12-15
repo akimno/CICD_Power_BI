@@ -1,0 +1,43 @@
+table DimCanaux
+	lineageTag: 5f0a1b2c-0003-4a03-9a03-ccccccccccc1
+
+	column CanalID
+		dataType: int64
+		isKey
+		isHidden
+		lineageTag: 5f0a1b2c-0003-4a03-9a03-ccccccccccc2
+		summarizeBy: sum
+		formatString: 0
+
+	column Canal
+		dataType: string
+		lineageTag: 5f0a1b2c-0003-4a03-9a03-ccccccccccc3
+		summarizeBy: none
+
+	column Type
+		dataType: string
+		lineageTag: 5f0a1b2c-0003-4a03-9a03-ccccccccccc4
+		summarizeBy: none
+
+	column Region
+		dataType: string
+		lineageTag: 5f0a1b2c-0003-4a03-9a03-ccccccccccc5
+		summarizeBy: none
+
+	partition DimCanaux = calculated
+		mode: import
+		source =
+				DATATABLE(
+					"CanalID", INTEGER,
+					"Canal", STRING,
+					"Type", STRING,
+					"Region", STRING,
+					{
+						{1, "Boutique en ligne", "E-commerce", "National"},
+						{2, "Magasin Paris Centre", "Magasin spécialisé", "Île-de-France"},
+						{3, "Magasin Lyon Part-Dieu", "Magasin spécialisé", "Auvergne-Rhône-Alpes"},
+						{4, "Grande distribution", "GMS", "National"},
+						{5, "Magasin jouets Lille", "Magasin de jouets", "Hauts-de-France"},
+						{6, "Export Benelux", "Export", "International"}
+					}
+				)

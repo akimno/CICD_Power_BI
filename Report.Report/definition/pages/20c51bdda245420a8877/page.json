@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "20c51bdda245420a8877",
+  "displayName": "Canaux",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280
+}
