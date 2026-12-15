@@ -8,21 +8,25 @@ table DimCanaux
 		lineageTag: 5f0a1b2c-0003-4a03-9a03-ccccccccccc2
 		summarizeBy: sum
 		formatString: 0
+		sourceColumn: CanalID
 
 	column Canal
 		dataType: string
 		lineageTag: 5f0a1b2c-0003-4a03-9a03-ccccccccccc3
 		summarizeBy: none
+		sourceColumn: Canal
 
 	column Type
 		dataType: string
 		lineageTag: 5f0a1b2c-0003-4a03-9a03-ccccccccccc4
 		summarizeBy: none
+		sourceColumn: Type
 
 	column Region
 		dataType: string
 		lineageTag: 5f0a1b2c-0003-4a03-9a03-ccccccccccc5
 		summarizeBy: none
+		sourceColumn: Region
 
 	partition DimCanaux = calculated
 		mode: import

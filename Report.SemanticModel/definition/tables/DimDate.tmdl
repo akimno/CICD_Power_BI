@@ -9,46 +9,54 @@ table DimDate
 		lineageTag: 5f0a1b2c-0001-4a01-9a01-aaaaaaaaaaa2
 		summarizeBy: none
 		formatString: Short Date
+		sourceColumn: Date
 
 	column Annee
 		dataType: int64
 		lineageTag: 5f0a1b2c-0001-4a01-9a01-aaaaaaaaaaa3
 		summarizeBy: sum
 		formatString: 0
+		sourceColumn: Annee
 
 	column Trimestre
 		dataType: string
 		lineageTag: 5f0a1b2c-0001-4a01-9a01-aaaaaaaaaaa4
 		summarizeBy: none
+		sourceColumn: Trimestre
 
 	column MoisNumero
 		dataType: int64
 		lineageTag: 5f0a1b2c-0001-4a01-9a01-aaaaaaaaaaa5
 		summarizeBy: sum
 		formatString: 0
+		sourceColumn: MoisNumero
 
 	column Mois
 		dataType: string
 		lineageTag: 5f0a1b2c-0001-4a01-9a01-aaaaaaaaaaa6
 		summarizeBy: none
 		sortByColumn: MoisNumero
+		sourceColumn: Mois
 
 	column AnneeMois
 		dataType: string
 		lineageTag: 5f0a1b2c-0001-4a01-9a01-aaaaaaaaaaa7
 		summarizeBy: none
+		sourceColumn: AnneeMois
 
 	column JourSemaine
 		dataType: string
 		lineageTag: 5f0a1b2c-0001-4a01-9a01-aaaaaaaaaaa8
 		summarizeBy: none
 		sortByColumn: JourSemaineNum
+		sourceColumn: JourSemaine
 
 	column JourSemaineNum
 		dataType: int64
 		lineageTag: 5f0a1b2c-0001-4a01-9a01-aaaaaaaaaaa9
 		summarizeBy: sum
 		formatString: 0
+		sourceColumn: JourSemaineNum
 
 	column DateKey
 		dataType: int64
@@ -56,6 +64,7 @@ table DimDate
 		lineageTag: 5f0a1b2c-0001-4a01-9a01-aaaaaaaaaaaa
 		summarizeBy: sum
 		formatString: 0
+		sourceColumn: DateKey
 
 	partition DimDate = calculated
 		mode: import

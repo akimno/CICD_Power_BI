@@ -6,6 +6,7 @@ table FactVentes
 		lineageTag: 5f0a1b2c-0004-4a04-9a04-dddddddddd2
 		summarizeBy: none
 		formatString: Short Date
+		sourceColumn: Date
 
 	column DateKey
 		dataType: int64
@@ -13,6 +14,7 @@ table FactVentes
 		lineageTag: 5f0a1b2c-0004-4a04-9a04-dddddddddd3
 		summarizeBy: sum
 		formatString: 0
+		sourceColumn: DateKey
 
 	column JeuID
 		dataType: int64
@@ -20,6 +22,7 @@ table FactVentes
 		lineageTag: 5f0a1b2c-0004-4a04-9a04-dddddddddd4
 		summarizeBy: sum
 		formatString: 0
+		sourceColumn: JeuID
 
 	column CanalID
 		dataType: int64
@@ -27,12 +30,14 @@ table FactVentes
 		lineageTag: 5f0a1b2c-0004-4a04-9a04-dddddddddd5
 		summarizeBy: sum
 		formatString: 0
+		sourceColumn: CanalID
 
 	column Quantité
 		dataType: int64
 		lineageTag: 5f0a1b2c-0004-4a04-9a04-dddddddddd6
 		summarizeBy: sum
 		formatString: "#,##0"
+		sourceColumn: Quantité
 
 	measure 'CA Total' = SUMX(FactVentes, FactVentes[Quantité] * RELATED(DimProduits[PrixUnitaire]))
 		formatString: "#,##0 €"

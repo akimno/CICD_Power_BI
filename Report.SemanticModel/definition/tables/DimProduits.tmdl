@@ -8,34 +8,40 @@ table DimProduits
 		lineageTag: 5f0a1b2c-0002-4a02-9a02-bbbbbbbbbb2
 		summarizeBy: sum
 		formatString: 0
+		sourceColumn: JeuID
 
 	column Jeu
 		dataType: string
 		lineageTag: 5f0a1b2c-0002-4a02-9a02-bbbbbbbbbb3
 		summarizeBy: none
+		sourceColumn: Jeu
 
 	column Categorie
 		dataType: string
 		lineageTag: 5f0a1b2c-0002-4a02-9a02-bbbbbbbbbb4
 		summarizeBy: none
+		sourceColumn: Categorie
 
 	column AgeMin
 		dataType: int64
 		lineageTag: 5f0a1b2c-0002-4a02-9a02-bbbbbbbbbb5
 		summarizeBy: sum
 		formatString: 0
+		sourceColumn: AgeMin
 
 	column PrixUnitaire
 		dataType: double
 		lineageTag: 5f0a1b2c-0002-4a02-9a02-bbbbbbbbbb6
 		summarizeBy: sum
 		formatString: "#,##0.00 €"
+		sourceColumn: PrixUnitaire
 
 	column CoutUnitaire
 		dataType: double
 		lineageTag: 5f0a1b2c-0002-4a02-9a02-bbbbbbbbbb7
 		summarizeBy: sum
 		formatString: "#,##0.00 €"
+		sourceColumn: CoutUnitaire
 
 	partition DimProduits = calculated
 		mode: import
