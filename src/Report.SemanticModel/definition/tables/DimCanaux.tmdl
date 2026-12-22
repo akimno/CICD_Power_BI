@@ -1,0 +1,39 @@
+table DimCanaux
+	lineageTag: 5f0a1b2c-0003-4a03-9a03-ccccccccccc1
+
+	column CanalID
+		dataType: int64
+		isKey
+		isHidden
+		lineageTag: 7f448527-481d-42bc-9d8d-679450bd2337
+		summarizeBy: sum
+		formatString: 0
+		sourceColumn: CanalID
+
+	column Canal
+		dataType: string
+		lineageTag: d35918e0-5f27-445d-b976-56980ea82d58
+		summarizeBy: none
+		sourceColumn: Canal
+
+	column Type
+		dataType: string
+		lineageTag: 0f1e8811-d4d1-45d4-9e0d-116a32addb4e
+		summarizeBy: none
+		sourceColumn: Type
+
+	column Region
+		dataType: string
+		lineageTag: b2f412d2-6deb-4903-965b-9ab8504b4526
+		summarizeBy: none
+		sourceColumn: Region
+
+	partition DimCanaux = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents(DataFilePath), true, true),
+				    FeuilleCanaux = Source{[Item="Canaux",Kind="Sheet"]}[Data],
+				    Types = Table.TransformColumnTypes(FeuilleCanaux, {{"CanalID", Int64.Type}, {"Canal", type text}, {"Type", type text}, {"Region", type text}})
+				in
+				    Types

@@ -1,0 +1,69 @@
+table DimDate
+	lineageTag: 5f0a1b2c-0001-4a01-9a01-aaaaaaaaaaa1
+
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		lineageTag: 35e9e09e-4609-44a3-b98b-f27dd0b7c098
+		summarizeBy: none
+		formatString: Short Date
+		sourceColumn: Date
+
+	column Annee
+		dataType: int64
+		lineageTag: 3d7ffde7-86e6-41f6-8af0-b98bcd54984a
+		summarizeBy: sum
+		formatString: 0
+		sourceColumn: Annee
+
+	column Trimestre
+		dataType: string
+		lineageTag: a30dc2ae-faca-4e41-9296-abc868918d78
+		summarizeBy: none
+		sourceColumn: Trimestre
+
+	column MoisNumero
+		dataType: int64
+		lineageTag: 0936879f-0219-4f14-97c9-22d5eb0740a4
+		summarizeBy: sum
+		formatString: 0
+		sourceColumn: MoisNumero
+
+	column Mois
+		dataType: string
+		lineageTag: 4fcd2502-b738-4de3-8ac1-57944b163a82
+		summarizeBy: none
+		sortByColumn: MoisNumero
+		sourceColumn: Mois
+
+	column AnneeMois
+		dataType: string
+		lineageTag: c6152911-8f64-4c92-ae3c-1b08d5dab83a
+		summarizeBy: none
+		sourceColumn: AnneeMois
+
+	column JourSemaine
+		dataType: string
+		lineageTag: 92dcb45d-ee6b-4844-822e-e58169faeb42
+		summarizeBy: none
+		sortByColumn: JourSemaineNum
+		sourceColumn: JourSemaine
+
+	column JourSemaineNum
+		dataType: int64
+		lineageTag: 3a1aace0-0688-46f3-a221-54a52883a08e
+		summarizeBy: sum
+		formatString: 0
+		sourceColumn: JourSemaineNum
+
+	partition DimDate = m
+		mode: import
+		source =
+				let
+				    Source = Excel.Workbook(File.Contents(DataFilePath), true, true),
+				    FeuilleCalendrier = Source{[Item="Calendrier",Kind="Sheet"]}[Data],
+				    Types = Table.TransformColumnTypes(FeuilleCalendrier, {{"Date", type date}, {"Annee", Int64.Type}, {"Trimestre", type text}, {"MoisNumero", Int64.Type}, {"Mois", type text}, {"AnneeMois", type text}, {"JourSemaine", type text}, {"JourSemaineNum", Int64.Type}})
+				in
+				    Types

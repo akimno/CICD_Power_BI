@@ -1,0 +1,2 @@
+expression DataFilePath =
+		"C:\Users\ImaneKarim\OneDrive - Claranet\CD_CD_Power_BI\CICD_Power_BI\data\dev\ventes.xlsx" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
