@@ -11,6 +11,8 @@ annotation __PBI_TimeIntelligenceEnabled = 0
 
 annotation PBI_ProTooling = ["DevMode","MCP-PBIModeling"]
 
+annotation PBI_QueryOrder = ["DimCanaux","DimDate","DimProduits","FactVentes","ServeurLakehouse","BaseLakehouse"]
+
 ref table DimCanaux
 ref table DimDate
 ref table DimProduits

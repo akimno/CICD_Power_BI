@@ -1,21 +1,22 @@
 table DimDate
 	lineageTag: 5f0a1b2c-0001-4a01-9a01-aaaaaaaaaaa1
-
 	dataCategory: Time
 
 	column Date
 		dataType: dateTime
 		isKey
+		formatString: Short Date
 		lineageTag: 35e9e09e-4609-44a3-b98b-f27dd0b7c098
 		summarizeBy: none
-		formatString: Short Date
 		sourceColumn: Date
+
+		annotation UnderlyingDateTimeDataType = Date
 
 	column Annee
 		dataType: int64
+		formatString: 0
 		lineageTag: 3d7ffde7-86e6-41f6-8af0-b98bcd54984a
 		summarizeBy: sum
-		formatString: 0
 		sourceColumn: Annee
 
 	column Trimestre
@@ -26,17 +27,17 @@ table DimDate
 
 	column MoisNumero
 		dataType: int64
+		formatString: 0
 		lineageTag: 0936879f-0219-4f14-97c9-22d5eb0740a4
 		summarizeBy: sum
-		formatString: 0
 		sourceColumn: MoisNumero
 
 	column Mois
 		dataType: string
 		lineageTag: 4fcd2502-b738-4de3-8ac1-57944b163a82
 		summarizeBy: none
-		sortByColumn: MoisNumero
 		sourceColumn: Mois
+		sortByColumn: MoisNumero
 
 	column AnneeMois
 		dataType: string
@@ -48,14 +49,14 @@ table DimDate
 		dataType: string
 		lineageTag: 92dcb45d-ee6b-4844-822e-e58169faeb42
 		summarizeBy: none
-		sortByColumn: JourSemaineNum
 		sourceColumn: JourSemaine
+		sortByColumn: JourSemaineNum
 
 	column JourSemaineNum
 		dataType: int64
+		formatString: 0
 		lineageTag: 3a1aace0-0688-46f3-a221-54a52883a08e
 		summarizeBy: sum
-		formatString: 0
 		sourceColumn: JourSemaineNum
 
 	partition DimDate = m
@@ -70,3 +71,4 @@ table DimDate
 				    AjoutAnneeMois = Table.AddColumn(AjoutTrimestre, "AnneeMois", each Date.ToText([Date], "yyyy-MM"), type text)
 				in
 				    AjoutAnneeMois
+

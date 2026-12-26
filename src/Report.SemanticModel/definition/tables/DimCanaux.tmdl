@@ -3,11 +3,11 @@ table DimCanaux
 
 	column CanalID
 		dataType: int64
-		isKey
 		isHidden
+		isKey
+		formatString: 0
 		lineageTag: 7f448527-481d-42bc-9d8d-679450bd2337
 		summarizeBy: sum
-		formatString: 0
 		sourceColumn: CanalID
 
 	column Canal
@@ -38,3 +38,6 @@ table DimCanaux
 				    Types = Table.TransformColumnTypes(Colonnes, {{"CanalID", Int64.Type}, {"Canal", type text}, {"Type", type text}, {"Region", type text}})
 				in
 				    Types
+
+	annotation PBI_ResultType = Table
+

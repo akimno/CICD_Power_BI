@@ -1,5 +1,10 @@
-expression ServeurLakehouse =
-		"ifqbqzjr2mfunjsgdg3sov3pfe-2eoc2vlyxkauvo4hv4bjdn3h4m.datawarehouse.fabric.microsoft.com" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+expression ServeurLakehouse = "ifqbqzjr2mfunjsgdg3sov3pfe-2eoc2vlyxkauvo4hv4bjdn3h4m.datawarehouse.fabric.microsoft.com" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: 20fe6e96-b53e-49c5-8f3e-51e738a38e89
 
-expression BaseLakehouse =
-		"LH_Ventes" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	annotation PBI_ResultType = Text
+
+expression BaseLakehouse = "LH_Ventes" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: 92bbb79b-f4e7-4f60-85dd-0faf6d99918c
+
+	annotation PBI_ResultType = Text
+
