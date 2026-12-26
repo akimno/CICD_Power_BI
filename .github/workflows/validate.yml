@@ -1,0 +1,33 @@
+# =============================================================================
+# validate.yml — Validation automatique du projet Power BI (src\) a chaque push.
+#
+# Declenche :
+#   - push sur develop ou main
+#   - pull request
+#   - manuellement (onglet Actions > Validation Power BI > Run workflow)
+#
+# Le code de sortie de validate.ps1 (0 = OK, 1 = echec) fait passer ou echouer
+# le workflow : c'est la coche verte/rouge affichee a cote du commit sur GitHub.
+#
+# Note : controle 5 (import TMDL) ignore (-SkipTmdl) : le moteur tabulaire
+# n'est pas disponible sur le runner ; il reste verifie en local (MCP).
+# =============================================================================
+name: Validation Power BI
+
+on:
+  push:
+    branches: [develop, main]
+  pull_request:
+    branches: [develop, main]
+  workflow_dispatch:
+
+jobs:
+  valider:
+    runs-on: windows-latest
+    steps:
+      - name: Recuperation du code (checkout)
+        uses: actions/checkout@v4
+
+      - name: Controles qualite (validate.ps1)
+        shell: powershell
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File scripts/validate.ps1 -SkipTmdl
