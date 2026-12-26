@@ -405,6 +405,30 @@ else {
     Alerte "etats interactifs persistes ($($etatsPersistes.Count)) : $($etatsPersistes -join ', ') - a effacer avant publication (gomme des segments dans Desktop)"
 }
 
+# 7n. types de visuels inconnus (un visualType non natif = visuel casse a l'affichage
+# pour l'utilisateur final). Incident d'origine : "donut" pousse au lieu de "donutChart".
+$typesNatifs = @(
+    "actionButton", "areaChart", "barChart", "card", "clusteredBarChart", "clusteredColumnChart",
+    "columnChart", "decompositionTree", "donutChart", "filledMap", "funnel", "gauge",
+    "hundredPercentStackedBarChart", "hundredPercentStackedColumnChart", "image", "kpi",
+    "keyInfluencers", "lineChart", "lineClusteredColumnComboChart", "lineStackedAreaChart",
+    "lineStackedColumnComboChart", "map", "matrix", "multiRowCard", "pieChart", "pivotTable",
+    "qnaVisual", "ribbonChart", "scatterChart", "shape", "slicer", "table", "tableEx",
+    "textbox", "treeMap", "waterfallChart"
+)
+$typesInconnus = @()
+Get-ChildItem (Join-Path $Src "Report.Report\definition\pages") -Recurse -Filter visual.json | ForEach-Object {
+    $contenuVisuel = [System.IO.File]::ReadAllText($_.FullName, [System.Text.Encoding]::UTF8)
+    $typeVisuel = ([regex]::Match($contenuVisuel, '"visualType"\s*:\s*"([^"]+)"')).Groups[1].Value
+    if ($typeVisuel -and ($typesNatifs -notcontains $typeVisuel) -and ($typeVisuel -notmatch '^[a-zA-Z]+[0-9a-fA-F]{32}$')) {
+        $typesInconnus += "$($_.Directory.Name) : $typeVisuel"
+    }
+}
+if ($typesInconnus.Count -eq 0) { Ok "tous les visualType sont des visuels natifs connus" }
+else {
+    Echec "types de visuels inconnus ($($typesInconnus.Count)) : $($typesInconnus -join ' ; ') - visuel casse a l'affichage (ex : donut au lieu de donutChart). Nouveau type natif legitime ? l'ajouter a la liste du controle 7n."
+}
+
 # --------------------------------- bilan -------------------------------------
 Write-Host ""
 if ($Erreurs -eq 0) {
