@@ -450,37 +450,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "53b920be0bc7f307e080",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "DimCanaux"
-              }
-            },
-            "Property": "Canal"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "138f96582b83c33ef274",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "FactVentes"
-              }
-            },
-            "Property": "CA Total"
-          }
-        },
-        "type": "Categorical"
-      }
-    ]
   }
 }

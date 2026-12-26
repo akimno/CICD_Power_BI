@@ -279,23 +279,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "e0c83025433bf9889cee",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "DimCanaux"
-              }
-            },
-            "Property": "Canal"
-          }
-        },
-        "type": "Categorical"
-      }
-    ]
   }
 }
