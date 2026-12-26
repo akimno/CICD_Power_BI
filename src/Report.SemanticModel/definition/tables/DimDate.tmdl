@@ -62,8 +62,11 @@ table DimDate
 		mode: import
 		source =
 				let
-				    Source = Excel.Workbook(File.Contents(DataFilePath), true, true),
-				    FeuilleCalendrier = Source{[Item="Calendrier",Kind="Sheet"]}[Data],
-				    Types = Table.TransformColumnTypes(FeuilleCalendrier, {{"Date", type date}, {"Annee", Int64.Type}, {"Trimestre", type text}, {"MoisNumero", Int64.Type}, {"Mois", type text}, {"AnneeMois", type text}, {"JourSemaine", type text}, {"JourSemaineNum", Int64.Type}})
+				    Source = Sql.Database(ServeurLakehouse, BaseLakehouse),
+				    TableCalendrier = Source{[Schema="dbo", Item="calendrier"]}[Data],
+				    Colonnes = Table.SelectColumns(TableCalendrier, {"Date", "Annee", "MoisNumero", "Mois", "JourSemaine", "JourSemaineNum"}),
+				    Types = Table.TransformColumnTypes(Colonnes, {{"Date", type date}, {"Annee", Int64.Type}, {"MoisNumero", Int64.Type}, {"Mois", type text}, {"JourSemaine", type text}, {"JourSemaineNum", Int64.Type}}),
+				    AjoutTrimestre = Table.AddColumn(Types, "Trimestre", each "T" & Number.ToText(Date.QuarterOfYear([Date])), type text),
+				    AjoutAnneeMois = Table.AddColumn(AjoutTrimestre, "AnneeMois", each Date.ToText([Date], "yyyy-MM"), type text)
 				in
-				    Types
+				    AjoutAnneeMois

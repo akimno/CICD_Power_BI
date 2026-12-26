@@ -1,23 +1,23 @@
 # -*- coding: utf-8 -*-
 """
-generate_data.py — génère les classeurs Excel fictifs pour les 3 environnements.
+generate_data.py — génère les fichiers CSV fictifs pour les 3 environnements.
 
 Usage : python scripts/generate_data.py
 
 Déterministe : même code + même seeds => mêmes données (reproductibilité CI/CD).
-Chaque classeur contient 4 feuilles : Ventes, Produits, Canaux, Calendrier.
+Chaque environnement a 4 CSV (destinés au chargement dans un Lakehouse Fabric) :
+  ventes.csv, produits.csv, canaux.csv, calendrier.csv
+Format : UTF-8, séparateur virgule, dates ISO (yyyy-mm-dd).
+
 Les 3 environnements partagent la même structure mais diffèrent par :
   - le volume de lignes de ventes (couverture des combinaisons jour×jeu×canal),
   - la graine aléatoire (=> chiffres différents par env, preuve que chaque
     environnement lit bien SA source).
 """
+import csv
 import os
 import random
 from datetime import date, timedelta
-
-import openpyxl
-from openpyxl.styles import Font, PatternFill
-from openpyxl.utils import get_column_letter
 
 # ---------------------------------------------------------------------------
 # Paramètres
@@ -30,9 +30,9 @@ DATE_FIN = date(2026, 11, 30)
 
 # env -> (graine, taux de couverture des combinaisons)
 ENVIRONNEMENTS = {
-    "dev":     (seed := 101, 0.010),   # ~500 lignes
-    "recette": (201, 0.100),           # ~5 000 lignes
-    "prod":    (301, 0.995),           # ~50 000 lignes
+    "dev":     (101, 0.010),   # ~500 lignes
+    "recette": (201, 0.100),   # ~5 000 lignes
+    "prod":    (301, 0.995),   # ~50 000 lignes
 }
 
 PRODUITS = [
@@ -107,48 +107,36 @@ def ventes(couverture, graine):
     return lignes
 
 
-def ecrire_classeur(env, lignes_ventes):
-    chemin = os.path.join(DATA_DIR, env, "ventes.xlsx")
-    os.makedirs(os.path.dirname(chemin), exist_ok=True)
-    wb = openpyxl.Workbook()
+def _valeur(v):
+    """Dates en ISO (yyyy-mm-dd), reste tel quel."""
+    return v.isoformat() if isinstance(v, date) else v
 
-    entete_fill = PatternFill("solid", fgColor="1F3864")
-    entete_font = Font(color="FFFFFF", bold=True)
 
-    def feuille(nom, entetes, lignes, formats=None):
-        ws = wb.create_sheet(nom)
-        ws.append(entetes)
-        for cell in ws[1]:
-            cell.fill = entete_fill
-            cell.font = entete_font
-        for ligne in lignes:
-            ws.append(ligne)
-        for i, largeur in enumerate(formats or [], start=1):
-            colonne = get_column_letter(i)
-            ws.column_dimensions[colonne].width = largeur
-        if nom == "Ventes":
-            for cell in ws["A"][1:]:
-                cell.number_format = "yyyy-mm-dd"
-        if nom == "Calendrier":
-            for cell in ws["A"][1:]:
-                cell.number_format = "yyyy-mm-dd"
-        ws.freeze_panes = "A2"
-        return ws
+def ecrire_csv(env, lignes_ventes):
+    """Écrit les 4 CSV de l'environnement dans data\\<env>\\."""
+    dossier = os.path.join(DATA_DIR, env)
+    os.makedirs(dossier, exist_ok=True)
 
-    feuille("Ventes", ["Date", "JeuID", "CanalID", "Quantité"], lignes_ventes,
-            [12, 8, 9, 10])
-    feuille("Produits", ["JeuID", "Jeu", "Categorie", "AgeMin",
-                         "PrixUnitaire", "CoutUnitaire"], PRODUITS,
-            [8, 18, 13, 9, 12, 12])
-    feuille("Canaux", ["CanalID", "Canal", "Type", "Region"], CANAUX,
-            [9, 23, 20, 22])
-    feuille("Calendrier", ["Date", "Annee", "Trimestre", "MoisNumero", "Mois",
-                           "AnneeMois", "JourSemaine", "JourSemaineNum"],
-            calendrier(), [12, 8, 10, 12, 8, 10, 12, 15])
+    def ecrire(nom_fichier, entetes, lignes):
+        chemin = os.path.join(dossier, nom_fichier)
+        with open(chemin, "w", newline="", encoding="utf-8") as f:
+            w = csv.writer(f)               # séparateur virgule par défaut
+            w.writerow(entetes)
+            for ligne in lignes:
+                w.writerow([_valeur(v) for v in ligne])
+        return chemin
 
-    del wb["Sheet"]
-    wb.save(chemin)
-    return chemin, len(lignes_ventes)
+    ecrire("ventes.csv", ["Date", "JeuID", "CanalID", "Quantité"],
+           lignes_ventes)
+    ecrire("produits.csv",
+           ["JeuID", "Jeu", "Categorie", "AgeMin", "PrixUnitaire", "CoutUnitaire"],
+           PRODUITS)
+    ecrire("canaux.csv", ["CanalID", "Canal", "Type", "Region"], CANAUX)
+    ecrire("calendrier.csv",
+           ["Date", "Annee", "Trimestre", "MoisNumero", "Mois",
+            "AnneeMois", "JourSemaine", "JourSemaineNum"],
+           calendrier())
+    return dossier, len(lignes_ventes)
 
 
 def ca_total(lignes_ventes):
@@ -160,9 +148,9 @@ def main():
     print(f"Calendrier : {DATE_DEBUT} -> {DATE_FIN}")
     for env, (graine, couverture) in ENVIRONNEMENTS.items():
         lignes = ventes(couverture, graine)
-        chemin, nb = ecrire_classeur(env, lignes)
+        dossier, nb = ecrire_csv(env, lignes)
         print(f"[{env:>7}] {nb:>6} lignes de ventes | "
-              f"CA fictif = {ca_total(lignes):>12,.0f} EUR | {chemin}")
+              f"CA fictif = {ca_total(lignes):>12,.0f} EUR | {dossier}")
 
 
 if __name__ == "__main__":

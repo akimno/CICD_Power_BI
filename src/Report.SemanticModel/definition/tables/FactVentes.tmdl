@@ -75,8 +75,9 @@ table FactVentes
 		mode: import
 		source =
 				let
-				    Source = Excel.Workbook(File.Contents(DataFilePath), true, true),
-				    FeuilleVentes = Source{[Item="Ventes",Kind="Sheet"]}[Data],
-				    Types = Table.TransformColumnTypes(FeuilleVentes, {{"Date", type date}, {"JeuID", Int64.Type}, {"CanalID", Int64.Type}, {"Quantité", Int64.Type}})
+				    Source = Sql.Database(ServeurLakehouse, BaseLakehouse),
+				    TableVentes = Source{[Schema="dbo", Item="ventes"]}[Data],
+				    Colonnes = Table.SelectColumns(TableVentes, {"Date", "JeuID", "CanalID", "Quantité"}),
+				    Types = Table.TransformColumnTypes(Colonnes, {{"Date", type date}, {"JeuID", Int64.Type}, {"CanalID", Int64.Type}, {"Quantité", Int64.Type}})
 				in
 				    Types

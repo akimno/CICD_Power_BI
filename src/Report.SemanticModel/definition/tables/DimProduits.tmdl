@@ -47,8 +47,9 @@ table DimProduits
 		mode: import
 		source =
 				let
-				    Source = Excel.Workbook(File.Contents(DataFilePath), true, true),
-				    FeuilleProduits = Source{[Item="Produits",Kind="Sheet"]}[Data],
-				    Types = Table.TransformColumnTypes(FeuilleProduits, {{"JeuID", Int64.Type}, {"Jeu", type text}, {"Categorie", type text}, {"AgeMin", Int64.Type}, {"PrixUnitaire", type number}, {"CoutUnitaire", type number}})
+				    Source = Sql.Database(ServeurLakehouse, BaseLakehouse),
+				    TableProduits = Source{[Schema="dbo", Item="produits"]}[Data],
+				    Colonnes = Table.SelectColumns(TableProduits, {"JeuID", "Jeu", "Categorie", "AgeMin", "PrixUnitaire", "CoutUnitaire"}),
+				    Types = Table.TransformColumnTypes(Colonnes, {{"JeuID", Int64.Type}, {"Jeu", type text}, {"Categorie", type text}, {"AgeMin", Int64.Type}, {"PrixUnitaire", type number}, {"CoutUnitaire", type number}})
 				in
 				    Types

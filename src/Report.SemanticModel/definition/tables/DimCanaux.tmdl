@@ -32,8 +32,9 @@ table DimCanaux
 		mode: import
 		source =
 				let
-				    Source = Excel.Workbook(File.Contents(DataFilePath), true, true),
-				    FeuilleCanaux = Source{[Item="Canaux",Kind="Sheet"]}[Data],
-				    Types = Table.TransformColumnTypes(FeuilleCanaux, {{"CanalID", Int64.Type}, {"Canal", type text}, {"Type", type text}, {"Region", type text}})
+				    Source = Sql.Database(ServeurLakehouse, BaseLakehouse),
+				    TableCanaux = Source{[Schema="dbo", Item="canaux"]}[Data],
+				    Colonnes = Table.SelectColumns(TableCanaux, {"CanalID", "Canal", "Type", "Region"}),
+				    Types = Table.TransformColumnTypes(Colonnes, {{"CanalID", Int64.Type}, {"Canal", type text}, {"Type", type text}, {"Region", type text}})
 				in
 				    Types

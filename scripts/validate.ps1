@@ -3,7 +3,7 @@
 #
 # Usage :
 #   .\scripts\validate.ps1                 # validation complete (env dev)
-#   .\scripts\validate.ps1 -Env recette    # verifie l'Excel de la recette
+#   .\scripts\validate.ps1 -Env recette    # verifie les CSV de la recette
 #   .\scripts\validate.ps1 -SkipTmdl       # controle rapide (JSON/references)
 #
 # Codes de sortie : 0 = OK, 1 = echec (exploite par deploy.ps1 et GitHub Actions)
@@ -181,47 +181,24 @@ if ($SkipTmdl) {
 }
 
 # ---------------------- controle 6 : source de donnees ----------------------
-Section "6/7 Source de donnees Excel"
+Section "6/7 Source de donnees Lakehouse"
 $expr = Get-Content (Join-Path $Src "Report.SemanticModel\definition\expressions.tmdl") -Raw -Encoding UTF8
-if ($expr -match '(?s)expression\s+DataFilePath\s*=\s*"([^"]+)"') {
-    $cheminExcel = $matches[1]
-    $cheminResolu = $cheminExcel
-    if (-not (Test-Path $cheminResolu -PathType Leaf)) {
-        # machine CI : le chemin absolu local n'existe pas ici ; on essaie l'equivalent
-        # relatif au repo (data\<env>\ventes.xlsx est versionne dans git)
-        if ($cheminExcel -match '(data[\\/](?:dev|recette|prod)[\\/]ventes\.xlsx)$') {
-            $candidat = Join-Path $Root (($matches[1] -replace '/', '\'))
-            if (Test-Path $candidat -PathType Leaf) {
-                $cheminResolu = (Resolve-Path $candidat).Path
-                Ok "chemin local absent - Excel resolu relativement au repo (machine CI)"
-            }
-        }
-    }
-    if (Test-Path $cheminResolu -PathType Leaf) {
-        Ok "Excel du modele present : $cheminResolu"
-        # feuilles attendues, lues directement dans le zip xlsx (sans Excel)
-        Add-Type -AssemblyName System.IO.Compression.FileSystem
-        try {
-            $zip = [System.IO.Compression.ZipFile]::OpenRead($cheminResolu)
-            try {
-                $entree = $zip.GetEntry("xl/workbook.xml")
-                $lecteur = New-Object System.IO.StreamReader($entree.Open(), [System.Text.Encoding]::UTF8)
-                $xml = $lecteur.ReadToEnd(); $lecteur.Close()
-                $feuilles = [regex]::Matches($xml, '<sheet [^>]*name="([^"]+)"') | ForEach-Object { $_.Groups[1].Value }
-                foreach ($f in @("Ventes", "Produits", "Canaux", "Calendrier")) {
-                    if ($feuilles -contains $f) { Ok "feuille $f" } else { Echec "feuille absente : $f" }
-                }
-            } finally { $zip.Dispose() }
-        } catch { Echec "classeur illisible : $($_.Exception.Message)" }
+if ($expr -match '(?s)expression\s+ServeurLakehouse\s*=\s*"([^"]+)"') {
+    $serveur = $matches[1]
+    if ($serveur -match '\.datawarehouse\.fabric\.microsoft\.com$') {
+        Ok "parametre ServeurLakehouse present (endpoint SQL Fabric) : $serveur"
     } else {
-        Echec "Excel introuvable : $cheminExcel"
+        Echec "ServeurLakehouse inattendu (doit finir par .datawarehouse.fabric.microsoft.com) : $serveur"
     }
-} else {
-    Echec "parametre DataFilePath introuvable dans expressions.tmdl"
+} else { Echec "parametre ServeurLakehouse introuvable dans expressions.tmdl" }
+if ($expr -match '(?s)expression\s+BaseLakehouse\s*=\s*"([^"]+)"') {
+    Ok "parametre BaseLakehouse present : $($matches[1])"
+} else { Echec "parametre BaseLakehouse introuvable dans expressions.tmdl" }
+foreach ($f in @("ventes.csv", "produits.csv", "canaux.csv", "calendrier.csv")) {
+    $c = Join-Path $Root "data\$Env\$f"
+    if (Test-Path $c -PathType Leaf) { Ok "CSV de l'env '$Env' present : $f" }
+    else { Echec "CSV de l'env '$Env' absent : $f" }
 }
-$excelEnv = Join-Path $Root "data\$Env\ventes.xlsx"
-if (Test-Path $excelEnv) { Ok "Excel de l'env '$Env' present : $excelEnv" }
-else { Echec "Excel de l'env '$Env' absent : $excelEnv" }
 
 # ------------------- controle 7 : bonnes pratiques ---------------------------
 Section "7/7 Bonnes pratiques Power BI"
