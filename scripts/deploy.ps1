@@ -43,7 +43,7 @@ $caAttendu = @{
 # (recette/prod : a renseigner quand leurs workspaces existeront)
 $serveurs = @{
     dev     = "ifqbqzjr2mfunjsgdg3sov3pfe-2eoc2vlyxkauvo4hv4bjdn3h4m.datawarehouse.fabric.microsoft.com"
-    recette = ""
+    recette = "ifqbqzjr2mfunjsgdg3sov3pfe-bbj3u2tsr2oe3jukv64s7zjwju.datawarehouse.fabric.microsoft.com"
     prod    = ""
 }
 
