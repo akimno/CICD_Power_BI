@@ -1,0 +1,137 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "name": "cc4a6febb2e819445ae0",
+  "position": {
+    "x": 630,
+    "y": 107,
+    "z": 5000,
+    "height": 290,
+    "width": 620,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "donut",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimProduits"
+                    }
+                  },
+                  "Property": "Categorie"
+                }
+              },
+              "queryRef": "DimProduits.Categorie",
+              "nativeQueryRef": "Categorie",
+              "active": true
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactVentes"
+                    }
+                  },
+                  "Property": "CA Total"
+                }
+              },
+              "queryRef": "FactVentes.CA Total",
+              "nativeQueryRef": "CA Total"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "DimProduits"
+                  }
+                },
+                "Property": "Categorie"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'CA par catégorie'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "8D"
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "''Segoe UI', wf_segoe-ui_normal, helvetica, arial, sans-serif'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "objects": {}
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "6608fe47a73948baa920",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimProduits"
+              }
+            },
+            "Property": "Categorie"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "070be19944e13f5ed20e",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactVentes"
+              }
+            },
+            "Property": "CA Total"
+          }
+        },
+        "type": "Categorical"
+      }
+    ]
+  }
+}
