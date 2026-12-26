@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "cc4a6febb2e819445ae0",
   "position": {
     "x": 630,
@@ -33,6 +33,9 @@
           ]
         },
         "Values": {
+          "projections": []
+        },
+        "Y": {
           "projections": [
             {
               "field": {
@@ -55,22 +58,21 @@
         "sort": [
           {
             "field": {
-              "Column": {
+              "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "DimProduits"
+                    "Entity": "FactVentes"
                   }
                 },
-                "Property": "Categorie"
+                "Property": "CA Total"
               }
             },
-            "direction": "Ascending"
+            "direction": "Descending"
           }
         ],
         "isDefaultSort": true
       }
     },
-    "drillFilterOtherVisuals": true,
     "visualContainerObjects": {
       "title": [
         {
@@ -100,38 +102,6 @@
         }
       ]
     },
-    "objects": {}
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "6608fe47a73948baa920",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "DimProduits"
-              }
-            },
-            "Property": "Categorie"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "070be19944e13f5ed20e",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "FactVentes"
-              }
-            },
-            "Property": "CA Total"
-          }
-        },
-        "type": "Categorical"
-      }
-    ]
+    "drillFilterOtherVisuals": true
   }
 }
