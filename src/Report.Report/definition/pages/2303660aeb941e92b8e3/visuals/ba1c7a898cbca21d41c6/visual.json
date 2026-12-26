@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "ba1c7a898cbca21d41c6",
   "position": {
     "x": 29.114541023558083,
@@ -214,65 +214,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "bacbb096e099cb96b263",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "DimProduits"
-              }
-            },
-            "Property": "Jeu"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "1ced43f292a8594d6a54",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "FactVentes"
-              }
-            },
-            "Property": "CA Total"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "e021fae07faf9ff757f0",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "FactVentes"
-              }
-            },
-            "Property": "Quantité Vendue"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "a635af798ef2cdbf6f01",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "FactVentes"
-              }
-            },
-            "Property": "Marge"
-          }
-        },
-        "type": "Categorical"
-      }
-    ]
   }
 }

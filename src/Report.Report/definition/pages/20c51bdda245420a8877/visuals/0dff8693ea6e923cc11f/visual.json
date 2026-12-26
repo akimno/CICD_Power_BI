@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "0dff8693ea6e923cc11f",
   "position": {
     "x": 15,
@@ -224,65 +224,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "1e511f64ba1e70ad628d",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "DimCanaux"
-              }
-            },
-            "Property": "Canal"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "02f34e2c24cf33272eab",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "DimDate"
-              }
-            },
-            "Property": "Annee"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "5bf91e3e8bad2e0f59bd",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "FactVentes"
-              }
-            },
-            "Property": "CA Total"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "2818bc1673818396c0a7",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "FactVentes"
-              }
-            },
-            "Property": "Quantité Vendue"
-          }
-        },
-        "type": "Categorical"
-      }
-    ]
   }
 }

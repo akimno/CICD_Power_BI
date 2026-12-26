@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.7.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "1b2bae9ffb5793053c8d",
   "position": {
     "x": 15,
@@ -89,7 +89,6 @@
         }
       }
     },
-    "drillFilterOtherVisuals": true,
     "visualContainerObjects": {
       "title": [
         {
@@ -119,80 +118,6 @@
         }
       ]
     },
-    "objects": {}
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "2384a92e595e1355cc3a",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "DimProduits"
-              }
-            },
-            "Property": "Jeu"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "a4b8555507ebefb4ef1f",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "DimProduits"
-              }
-            },
-            "Property": "Categorie"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "cefde05afa3f7e3d3dea",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "FactVentes"
-              }
-            },
-            "Property": "CA Total"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "784dce03d433719270bc",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "FactVentes"
-              }
-            },
-            "Property": "Quantité Vendue"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "80b9dbb89559b9c46d88",
-        "field": {
-          "Measure": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "FactVentes"
-              }
-            },
-            "Property": "Taux de Marge"
-          }
-        },
-        "type": "Categorical"
-      }
-    ]
+    "drillFilterOtherVisuals": true
   }
 }

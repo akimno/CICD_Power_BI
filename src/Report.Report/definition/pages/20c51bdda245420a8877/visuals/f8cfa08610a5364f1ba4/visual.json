@@ -284,23 +284,5 @@
       ]
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "1b2f3b8d64c24870f154",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "DimDate"
-              }
-            },
-            "Property": "Trimestre"
-          }
-        },
-        "type": "Categorical"
-      }
-    ]
   }
 }

@@ -429,6 +429,63 @@ else {
     Echec "types de visuels inconnus ($($typesInconnus.Count)) : $($typesInconnus -join ' ; ') - visuel casse a l'affichage (ex : donut au lieu de donutChart). Nouveau type natif legitime ? l'ajouter a la liste du controle 7n."
 }
 
+# 7o. mesure liee au role quantitatif attendu (un chart dont la mesure n'est pas
+# dans le bon role s'affiche vide : la mesure est "selectionnee" mais jamais rendue).
+# Incident d'origine : donut de la page Top Jeux cree via MCP avec la mesure dans le
+# role "Values" (valide pour card/table) au lieu de "Y" - donut vide a l'affichage.
+$rolesParType = @{
+    "donutChart" = @("Y"); "pieChart" = @("Y")
+    "barChart" = @("Y"); "columnChart" = @("Y")
+    "clusteredBarChart" = @("Y"); "clusteredColumnChart" = @("Y")
+    "hundredPercentStackedBarChart" = @("Y"); "hundredPercentStackedColumnChart" = @("Y")
+    "areaChart" = @("Y"); "lineChart" = @("Y"); "ribbonChart" = @("Y")
+    "funnel" = @("Y"); "gauge" = @("Y"); "waterfallChart" = @("Y"); "treeMap" = @("Y")
+    "lineStackedAreaChart" = @("Y"); "lineStackedColumnComboChart" = @("Y")
+    "lineClusteredColumnComboChart" = @("Y")
+    "scatterChart" = @("X", "Y")
+    "card" = @("Values"); "kpi" = @("Values"); "multiRowCard" = @("Values")
+    "table" = @("Values"); "tableEx" = @("Values"); "matrix" = @("Values"); "pivotTable" = @("Values")
+}
+$rolesQuantitatifs = @("X", "Y", "Values")   # roles portant des champs de donnees
+$visuelsSansMesure = @(); $rolesInattendus = @(); $agregatsImplicites = @()
+Get-ChildItem (Join-Path $Src "Report.Report\definition\pages") -Recurse -Filter visual.json | ForEach-Object {
+    $j = Get-Content $_.FullName -Raw -Encoding UTF8 | ConvertFrom-Json
+    $typeVisuel = $j.visual.visualType
+    if (-not $typeVisuel -or -not $rolesParType.ContainsKey($typeVisuel)) { return }
+    $qs = $j.visual.query.queryState
+    $id = $_.Directory.Name
+    foreach ($role in $rolesParType[$typeVisuel]) {
+        $proj = @()
+        if ($qs.PSObject.Properties[$role] -and $qs.$role.projections) { $proj = @($qs.$role.projections) }
+        if ($proj.Count -eq 0) {
+            $visuelsSansMesure += "$id ($typeVisuel) : role '$role' absent ou vide - visuel sans mesure liee"
+            continue
+        }
+        if (@($proj | Where-Object { $_.field.PSObject.Properties['Measure'] }).Count -eq 0) {
+            $agregatsImplicites += "$id ($typeVisuel) : role '$role' rempli de colonnes sans mesure explicite"
+        }
+    }
+    # role quantitatif rempli mais non prevu pour ce type (ex : Values sur un donutChart)
+    foreach ($prop in $qs.PSObject.Properties) {
+        if (($rolesParType[$typeVisuel] -notcontains $prop.Name) -and ($rolesQuantitatifs -contains $prop.Name)) {
+            if (@($prop.Value.projections).Count -gt 0) {
+                $rolesInattendus += "$id ($typeVisuel) : role '$($prop.Name)' rempli alors qu'on attend $($rolesParType[$typeVisuel] -join '/')"
+            }
+        }
+    }
+}
+if ($visuelsSansMesure.Count -eq 0) { Ok "tous les visuels quantitatifs ont leur role de mesure rempli (Y/Values selon le type)" }
+else {
+    Echec "visuels sans mesure liee ($($visuelsSansMesure.Count)) : $($visuelsSansMesure -join ' ; ') - visuel vide a l'affichage. Nouveau type a couvrir ? l'ajouter a la table du controle 7o."
+}
+if ($rolesInattendus.Count -eq 0) { Ok "aucun role quantitatif inattendu dans les visuels (mesure dans le role prevu par visualType)" }
+else {
+    Echec "roles quantitatifs inattendus ($($rolesInattendus.Count)) : $($rolesInattendus -join ' ; ') - la mesure ne sera pas affichee (ex : Values sur un chart au lieu de Y)."
+}
+if ($agregatsImplicites.Count -gt 0) {
+    Alerte "agregations implicites ($($agregatsImplicites.Count)) : $($agregatsImplicites -join ' ; ') - preferer une mesure DAX explicite"
+}
+
 # --------------------------------- bilan -------------------------------------
 Write-Host ""
 if ($Erreurs -eq 0) {
