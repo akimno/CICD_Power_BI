@@ -231,6 +231,7 @@ $inv = @{}
 Get-ChildItem (Join-Path $Src "Report.SemanticModel\definition\tables") -Filter *.tmdl | ForEach-Object {
     $contenuTable = [System.IO.File]::ReadAllText($_.FullName, [System.Text.Encoding]::UTF8)
     $nomTable = $null
+    $descTable = $null
     $cols = @{}
     $mes  = @{}
     $curCol = $null
@@ -255,9 +256,11 @@ Get-ChildItem (Join-Path $Src "Report.SemanticModel\definition\tables") -Filter 
         elseif ($ligne -match '^\t\tformatString:\s*(.*)')  { if ($curCol) { $curCol.Format = $matches[1].Trim([char]34) } elseif ($curMes) { $curMes.Format = $matches[1].Trim([char]34) } }
         elseif ($ligne -match '^\t\tisHidden')              { if ($curCol) { $curCol.Cache = $true } elseif ($curMes) { $curMes.Cache = $true } }
         elseif ($ligne -match '^\t\tsortByColumn:\s*(\S+)') { if ($curCol) { $curCol.SortBy = $matches[1] } }
+        elseif ($ligne -match '^\t\tdescription:\s*(.*)')  { if ($curCol) { $curCol.Desc = $matches[1].Trim([char]34) } elseif ($curMes) { $curMes.Desc = $matches[1].Trim([char]34) } }
+        elseif ($ligne -match '^\tdescription:\s*(.*)')    { $descTable = $matches[1].Trim([char]34) }
         elseif ($ligne -match '^\t\t\t(.*)' -and $curMes)   { $curMes.Expr += " " + $matches[1] }
     }
-    if ($nomTable) { $inv[$nomTable] = @{ Colonnes = $cols; Mesures = $mes; Contenu = $contenuTable } }
+    if ($nomTable) { $inv[$nomTable] = @{ Colonnes = $cols; Mesures = $mes; Contenu = $contenuTable; Desc = $descTable } }
 }
 
 # 7a. schema en etoile : cardinalite et direction des filtres
@@ -397,6 +400,20 @@ foreach ($p in $pagesJson.pageOrder) {
     if ($suspect) { $pagesSuspectes++ }
 }
 if ($pagesSuspectes -eq 0) { Ok "pages : toutes nommees explicitement, sans doublon et remplies" }
+
+# 7l. descriptions des champs (tables, colonnes, mesures)
+$sansDescTable = @($inv.Keys | Where-Object { -not $inv[$_].Desc })
+$sansDescCol   = @($inv.Keys | ForEach-Object { $t = $_; $inv[$t].Colonnes.Keys | Where-Object { -not $inv[$t].Colonnes[$_].Desc } | ForEach-Object { "$t[$_]" } })
+$sansDescMes   = @($inv.Keys | ForEach-Object { $t = $_; $inv[$t].Mesures.Keys | Where-Object { -not $inv[$t].Mesures[$_].Desc } | ForEach-Object { "$t[$_]" } })
+$totalChamps   = ($inv.Values | ForEach-Object { 1 + $_.Colonnes.Count + $_.Mesures.Count } | Measure-Object -Sum).Sum
+$nbSansDesc    = $sansDescTable.Count + $sansDescCol.Count + $sansDescMes.Count
+if ($nbSansDesc -eq 0) { Ok "descriptions presentes sur les $($totalChamps) champs (tables, colonnes, mesures)" }
+else {
+    Alerte "descriptions manquantes : $($nbSansDesc) champs sur $($totalChamps) - a documenter (Desktop : Proprietes du champ > Description)"
+    if ($sansDescTable.Count -gt 0) { Write-Host "        tables   ($($sansDescTable.Count)) : $($sansDescTable -join ', ')" -ForegroundColor Yellow }
+    if ($sansDescCol.Count   -gt 0) { Write-Host "        colonnes ($($sansDescCol.Count)) : $($sansDescCol -join ', ')" -ForegroundColor Yellow }
+    if ($sansDescMes.Count   -gt 0) { Write-Host "        mesures  ($($sansDescMes.Count)) : $($sansDescMes -join ', ')" -ForegroundColor Yellow }
+}
 
 # --------------------------------- bilan -------------------------------------
 Write-Host ""

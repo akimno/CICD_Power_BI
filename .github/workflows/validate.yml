@@ -15,11 +15,9 @@
 name: Validation Power BI
 
 on:
-  push:
-    branches: [develop, main]
-  pull_request:
-    branches: [develop, main]
-  workflow_dispatch:
+  push:                  # toutes les branches, y compris les nouvelles
+  pull_request:          # toutes les propositions de fusion
+  workflow_dispatch:     # + lancement manuel possible
 
 jobs:
   valider:
