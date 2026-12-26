@@ -483,7 +483,7 @@ else {
     Echec "roles quantitatifs inattendus ($($rolesInattendus.Count)) : $($rolesInattendus -join ' ; ') - la mesure ne sera pas affichee (ex : Values sur un chart au lieu de Y)."
 }
 if ($agregatsImplicites.Count -gt 0) {
-    Alerte "agregations implicites ($($agregatsImplicites.Count)) : $($agregatsImplicites -join ' ; ') - preferer une mesure DAX explicite"
+    Echec "roles remplis de colonnes sans mesure explicite ($($agregatsImplicites.Count)) : $($agregatsImplicites -join ' ; ') - agregation implicite (somme par defaut) : creer une mesure DAX explicite et la binder au visuel"
 }
 
 # --------------------------------- bilan -------------------------------------
