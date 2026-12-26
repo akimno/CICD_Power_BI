@@ -44,7 +44,7 @@ $caAttendu = @{
 $serveurs = @{
     dev     = "ifqbqzjr2mfunjsgdg3sov3pfe-2eoc2vlyxkauvo4hv4bjdn3h4m.datawarehouse.fabric.microsoft.com"
     recette = "ifqbqzjr2mfunjsgdg3sov3pfe-bbj3u2tsr2oe3jukv64s7zjwju.datawarehouse.fabric.microsoft.com"
-    prod    = ""
+    prod    = "ifqbqzjr2mfunjsgdg3sov3pfe-b2khczqnnumujm6o5bpfhevgxu.datawarehouse.fabric.microsoft.com"
 }
 
 # --------------------- 1. validation de la source ---------------------------
