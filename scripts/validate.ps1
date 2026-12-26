@@ -392,6 +392,19 @@ else {
     if ($sansDescMes.Count   -gt 0) { Write-Host "        mesures  ($($sansDescMes.Count)) : $($sansDescMes -join ', ')" -ForegroundColor Yellow }
 }
 
+# 7m. etats interactifs persistes (filtres / selections enregistres dans les visuels)
+# un rapport sauvegarde avec des selections de segments ou filtres actifs se
+# deploie "pre-filtre" pour tous les utilisateurs (piege classique Desktop)
+$etatsPersistes = @()
+Get-ChildItem (Join-Path $Src "Report.Report\definition\pages") -Recurse -Filter visual.json | ForEach-Object {
+    $contenuVisuel = [System.IO.File]::ReadAllText($_.FullName, [System.Text.Encoding]::UTF8)
+    if ($contenuVisuel -match '"Where"') { $etatsPersistes += $_.Directory.Name }
+}
+if ($etatsPersistes.Count -eq 0) { Ok "aucun filtre/selection persiste dans les visuels (etats interactifs propres)" }
+else {
+    Alerte "etats interactifs persistes ($($etatsPersistes.Count)) : $($etatsPersistes -join ', ') - a effacer avant publication (gomme des segments dans Desktop)"
+}
+
 # --------------------------------- bilan -------------------------------------
 Write-Host ""
 if ($Erreurs -eq 0) {
