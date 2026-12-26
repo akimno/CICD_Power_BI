@@ -185,12 +185,24 @@ Section "6/7 Source de donnees Excel"
 $expr = Get-Content (Join-Path $Src "Report.SemanticModel\definition\expressions.tmdl") -Raw -Encoding UTF8
 if ($expr -match '(?s)expression\s+DataFilePath\s*=\s*"([^"]+)"') {
     $cheminExcel = $matches[1]
-    if (Test-Path $cheminExcel -PathType Leaf) {
-        Ok "Excel du modele present : $cheminExcel"
+    $cheminResolu = $cheminExcel
+    if (-not (Test-Path $cheminResolu -PathType Leaf)) {
+        # machine CI : le chemin absolu local n'existe pas ici ; on essaie l'equivalent
+        # relatif au repo (data\<env>\ventes.xlsx est versionne dans git)
+        if ($cheminExcel -match '(data[\\/](?:dev|recette|prod)[\\/]ventes\.xlsx)$') {
+            $candidat = Join-Path $Root (($matches[1] -replace '/', '\'))
+            if (Test-Path $candidat -PathType Leaf) {
+                $cheminResolu = (Resolve-Path $candidat).Path
+                Ok "chemin local absent - Excel resolu relativement au repo (machine CI)"
+            }
+        }
+    }
+    if (Test-Path $cheminResolu -PathType Leaf) {
+        Ok "Excel du modele present : $cheminResolu"
         # feuilles attendues, lues directement dans le zip xlsx (sans Excel)
         Add-Type -AssemblyName System.IO.Compression.FileSystem
         try {
-            $zip = [System.IO.Compression.ZipFile]::OpenRead($cheminExcel)
+            $zip = [System.IO.Compression.ZipFile]::OpenRead($cheminResolu)
             try {
                 $entree = $zip.GetEntry("xl/workbook.xml")
                 $lecteur = New-Object System.IO.StreamReader($entree.Open(), [System.Text.Encoding]::UTF8)
