@@ -22,21 +22,25 @@ table FactVentes
 		lineageTag: 5f0a1b2c-0004-4a04-9a04-dddddddd13
 
 	measure 'CA N-1' = CALCULATE([CA Total], SAMEPERIODLASTYEAR(DimDate[Date]))
+		description: Chiffre d'affaires total sur la meme periode un an plus tot
 		formatString: #,##0 €
 		displayFolder: 02 Temps
 		lineageTag: 5f0a1b2c-0004-4a04-9a04-dddddddd14
 
 	measure 'Croissance CA %' = DIVIDE([CA Total] - [CA N-1], [CA N-1])
+		description: Evolution du chiffre d'affaires par rapport a N-1 : (CA - CA N-1) / CA N-1
 		formatString: 0.0%;-0.0%
 		displayFolder: 02 Temps
 		lineageTag: 5f0a1b2c-0004-4a04-9a04-dddddddd15
 
 	measure 'CA YTD' = TOTALYTD([CA Total], DimDate[Date])
+		description: Chiffre d'affaires cumule depuis le debut de l'annee civile
 		formatString: #,##0 €
 		displayFolder: 02 Temps
 		lineageTag: 5f0a1b2c-0004-4a04-9a04-dddddddd16
 
 	measure 'Références Vendues' = DISTINCTCOUNT(FactVentes[JeuID])
+		description: Nombre de jeux distincts ayant vendu au moins une unite
 		formatString: #,##0
 		displayFolder: 01 Indicateurs
 		lineageTag: 5f0a1b2c-0004-4a04-9a04-dddddddd17
