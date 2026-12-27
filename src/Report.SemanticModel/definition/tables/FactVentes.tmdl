@@ -2,21 +2,25 @@ table FactVentes
 	lineageTag: 5f0a1b2c-0004-4a04-9a04-dddddddddd1
 
 	measure 'CA Total' = SUMX(FactVentes, FactVentes[Quantité] * RELATED(DimProduits[PrixUnitaire]))
+		description: Chiffre d'affaires total : quantite vendue multipliee par le prix unitaire
 		formatString: ##,##0 €
 		displayFolder: 01 Indicateurs
 		lineageTag: 5f0a1b2c-0004-4a04-9a04-dddddddd10
 
 	measure 'Quantité Vendue' = SUM(FactVentes[Quantité])
+		description: Somme des quantites vendues, tous jeux et canaux confondus
 		formatString: #,##0
 		displayFolder: 01 Indicateurs
 		lineageTag: 5f0a1b2c-0004-4a04-9a04-dddddddd11
 
 	measure Marge = SUMX(FactVentes, FactVentes[Quantité] * (RELATED(DimProduits[PrixUnitaire]) - RELATED(DimProduits[CoutUnitaire])))
+		description: Marge brute : quantite vendue multipliee par l'ecart prix unitaire - cout unitaire
 		formatString: ##,##0 €
 		displayFolder: 01 Indicateurs
 		lineageTag: 5f0a1b2c-0004-4a04-9a04-dddddddd12
 
 	measure 'Taux de Marge' = DIVIDE([Marge], [CA Total])
+		description: Marge rapportee au chiffre d'affaires : Marge / CA Total
 		formatString: 0.0%
 		displayFolder: 01 Indicateurs
 		lineageTag: 5f0a1b2c-0004-4a04-9a04-dddddddd13
